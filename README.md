@@ -11,8 +11,31 @@ push.
 
 ```
 plugins/    Custom WordPress plugins — one folder per plugin (the source of truth)
-releases/   Built, upload-ready .zip artifacts for WP admin → Upload Plugin
+themes/     Custom WordPress themes — one folder per theme
+releases/   Built, upload-ready .zip artifacts for WP admin → Upload Plugin / Upload Theme
+docs/       Design direction, go-live steps and screenshots for the new website
+tools/      Local preview scripts (never touch the live site)
 ```
+
+## Themes
+
+### phoenix-electric — v1.0.0 (built, **not live**)
+
+The new website: a block theme that follows the Phoenix Electric design system's
+BRAND track (black canvas, Phoenix Red, gold, Cinzel + Inter, glass cards, the
+breathing phoenix watermark).
+
+- **Pages:** home, services and a page per service, Generac generators, new
+  construction, project gallery, about, service area, free estimate, contact, and a
+  guided "What do I need?" path.
+- **Form:** uses the existing `[phoenix_estimate_form]`; no second form.
+- **Facts:** phone, licence line, towns and hours are entered at Appearance →
+  Phoenix Site Setup, never hard-coded. Anything not entered shows as a labelled
+  placeholder in preview mode.
+- **Source:** `themes/phoenix-electric/` · **Build:** `releases/phoenix-electric-theme-v1.0.0.zip`
+- **Read first:** `docs/new-website/design-direction.md`,
+  `docs/new-website/facts-needed.md`, `docs/new-website/go-live.md`
+- **See it locally:** `tools/local-preview.sh`
 
 ## Plugins
 
