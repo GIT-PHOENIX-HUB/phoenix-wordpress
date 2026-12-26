@@ -1,0 +1,145 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1200px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"custom": false,
+			"customGradient": false,
+			"palette": [
+				{ "slug": "phx-black", "name": "Deep Black (canvas)", "color": "#0a0a0a" },
+				{ "slug": "surface", "name": "Surface", "color": "#1a1a1a" },
+				{ "slug": "surface-hover", "name": "Surface hover", "color": "#2a2a2a" },
+				{ "slug": "phx-red", "name": "Phoenix Red", "color": "#FF1A1A" },
+				{ "slug": "phx-red-dark", "name": "Phoenix Red dark", "color": "#C81414" },
+				{ "slug": "phx-gold", "name": "Phoenix Gold", "color": "#D4AF37" },
+				{ "slug": "phx-gold-light", "name": "Phoenix Gold light", "color": "#E8C547" },
+				{ "slug": "phx-gold-dark", "name": "Phoenix Gold dark", "color": "#B8960B" },
+				{ "slug": "text", "name": "Text", "color": "#FFFFFF" },
+				{ "slug": "text-secondary", "name": "Text secondary", "color": "rgba(255,255,255,0.7)" },
+				{ "slug": "success", "name": "Success", "color": "#00C9A7" },
+				{ "slug": "warning", "name": "Warning", "color": "#F59E0B" },
+				{ "slug": "danger", "name": "Danger", "color": "#EF4444" }
+			],
+			"gradients": [
+				{ "slug": "red-button", "name": "Red button", "gradient": "linear-gradient(180deg, rgba(255,26,26,0.95) 0%, rgba(200,20,20,0.9) 100%)" },
+				{ "slug": "gold-button", "name": "Gold button", "gradient": "linear-gradient(135deg, #D4AF37, #B8960B)" },
+				{ "slug": "glass-card", "name": "Glass card", "gradient": "linear-gradient(165deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.04) 100%)" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"customFontSize": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Cinzel (display)",
+					"fontFamily": "Cinzel, Georgia, serif",
+					"fontFace": [
+						{
+							"fontFamily": "Cinzel",
+							"fontStyle": "normal",
+							"fontWeight": "500 700",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/cinzel-latin-var.woff2" ]
+						}
+					]
+				},
+				{
+					"slug": "body",
+					"name": "Inter (body)",
+					"fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/inter-latin-var.woff2" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "caption-sm", "name": "Caption small", "size": "0.6875rem", "fluid": false },
+				{ "slug": "caption", "name": "Caption", "size": "0.8125rem", "fluid": false },
+				{ "slug": "body-sm", "name": "Body small", "size": "0.875rem", "fluid": false },
+				{ "slug": "body", "name": "Body", "size": "1rem", "fluid": false },
+				{ "slug": "lede", "name": "Lede", "size": "1.125rem", "fluid": false },
+				{ "slug": "h3", "name": "Heading 3", "size": "1.125rem", "fluid": false },
+				{ "slug": "h2", "name": "Heading 2", "size": "1.5rem", "fluid": { "min": "1.375rem", "max": "2rem" } },
+				{ "slug": "h1", "name": "Heading 1", "size": "2rem", "fluid": { "min": "1.875rem", "max": "3.25rem" } }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "%", "vw" ],
+			"defaultSpacingSizes": false,
+			"spacingSizes": [
+				{ "slug": "xs", "name": "XS (4)", "size": "4px" },
+				{ "slug": "sm", "name": "SM (8)", "size": "8px" },
+				{ "slug": "md", "name": "MD (16)", "size": "16px" },
+				{ "slug": "lg", "name": "LG (24)", "size": "24px" },
+				{ "slug": "xl", "name": "XL (32)", "size": "32px" },
+				{ "slug": "xxl", "name": "XXL (48)", "size": "48px" }
+			]
+		},
+		"border": { "radius": true, "color": true, "style": true, "width": true },
+		"shadow": {
+			"defaultPresets": false,
+			"presets": [
+				{ "slug": "card", "name": "Glass card", "shadow": "inset 0 0 20px rgba(255,50,50,0.03), 0 8px 32px rgba(0,0,0,0.3)" },
+				{ "slug": "red-button", "name": "Red button glow", "shadow": "0 4px 20px rgba(255,26,26,0.3)" },
+				{ "slug": "gold-button", "name": "Gold button glow", "shadow": "0 4px 20px rgba(212,175,55,0.3)" }
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "#0a0a0a",
+			"text": "#FFFFFF"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontSize": "var(--wp--preset--font-size--body)",
+			"lineHeight": "1.6"
+		},
+		"spacing": {
+			"blockGap": "16px",
+			"padding": { "top": "0", "right": "20px", "bottom": "0", "left": "20px" }
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "#D4AF37" },
+				":hover": { "color": { "text": "#E8C547" } }
+			},
+			"heading": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "600", "lineHeight": "1.15" },
+				"color": { "text": "#FFFFFF" }
+			},
+			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--h1)", "fontWeight": "700" } },
+			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--h2)" } },
+			"h3": { "typography": { "fontFamily": "var(--wp--preset--font-family--body)", "fontSize": "var(--wp--preset--font-size--h3)" } },
+			"h4": { "typography": { "fontFamily": "var(--wp--preset--font-family--body)", "fontSize": "var(--wp--preset--font-size--body)" } },
+			"button": {
+				"border": { "radius": "10px" },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--body)", "fontWeight": "700" }
+			}
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	],
+	"customTemplates": [
+		{ "name": "page-landing", "title": "Phoenix: full-width sections (no title bar)", "postTypes": [ "page" ] }
+	]
+}

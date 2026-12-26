@@ -1,0 +1,17 @@
+/*
+Theme Name: Phoenix Electric
+Theme URI: https://github.com/GIT-PHOENIX-HUB/phoenix-wordpress
+Author: Phoenix Electric
+Description: Block theme for phoenixelectric.life. Follows the Phoenix Electric design system's BRAND track: black canvas, Phoenix Red, gold, Cinzel + Inter, glass cards, the radial red glow and the breathing phoenix watermark. Ships page templates and patterns for home, services, Generac generators, new construction, gallery, about, service area, free estimate and contact, plus a guided "What do I need?" path and a generator load worksheet.
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: phoenix-electric
+Tags: block-theme, full-site-editing, one-column, custom-colors, custom-logo, editor-style, wide-blocks
+
+The front-end stylesheet is assets/css/phoenix.css. This file only carries the
+theme header WordPress needs.
+*/
