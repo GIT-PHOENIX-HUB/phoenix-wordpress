@@ -48,7 +48,8 @@ function pe_filter_estimate_form( $output, $tag ) {
 	}
 
 	// 1. Pre-fill an empty description.
-	$summary = pe_request_summary();
+	// Not after a submit: the request has been sent, so the box starts clean.
+	$summary = isset( $_GET['pe_ef_flash'] ) ? '' : pe_request_summary(); // phpcs:ignore WordPress.Security.NonceVerification
 	if ( '' !== $summary ) {
 		$count  = 0;
 		$output = preg_replace_callback(
@@ -85,3 +86,36 @@ function pe_sc_estimate() {
 	return $out . '<div class="pe-actions">' . pe_call_button( 'red', 'Call' ) . '</div></div>';
 }
 add_shortcode( 'phoenix_estimate', 'pe_sc_estimate' );
+
+/**
+ * Keep the visitor on the form page after they submit.
+ *
+ * The plugin (v1.1.0) redirects to wp_get_referer(), which WordPress returns
+ * as false when a form posts to its own address. The plugin then falls back to
+ * the home page, so the "thank you" or the list of errors is never seen. Until
+ * that is fixed in the plugin, send the redirect back to the page the form was
+ * posted from.
+ *
+ * @param string $location Redirect target.
+ * @return string
+ */
+function pe_fix_estimate_redirect( $location ) {
+	if ( empty( $_POST['pe_ef_submit'] ) || false === strpos( $location, 'pe_ef_flash=' ) || empty( $_SERVER['REQUEST_URI'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- the plugin has verified its nonce before redirecting.
+		return $location;
+	}
+	$token = '';
+	if ( preg_match( '/[?&]pe_ef_flash=([A-Za-z0-9]+)/', $location, $m ) ) {
+		$token = $m[1];
+	}
+	if ( '' === $token ) {
+		return $location;
+	}
+	$path = (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH );
+	$home = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+	if ( '' === $path || 0 !== strpos( $path, $home ) ) {
+		return $location;
+	}
+	$scheme_host = preg_replace( '#^(https?://[^/]+).*$#', '$1', home_url( '/' ) );
+	return add_query_arg( 'pe_ef_flash', $token, $scheme_host . $path ) . '#pe-ef-form';
+}
+add_filter( 'wp_redirect', 'pe_fix_estimate_redirect' );

@@ -519,7 +519,7 @@ function pe_request_summary() {
 	$out = '';
 	if ( $lines && ( count( $lines ) > 1 || ! $worksheet ) ) {
 		// A lone "Need" line (from a service page button) is still worth carrying.
-		$out .= "From the website guide:\n- " . implode( "\n- ", $lines ) . "\n";
+		$out .= "From the website guide:\n" . implode( "\n", $lines ) . "\n";
 	}
 	if ( $worksheet ) {
 		$out .= ( $out ? "\n" : '' ) . $worksheet . "\n";
@@ -561,21 +561,21 @@ function pe_request_worksheet() {
 		$label = '' === $label ? 'Load ' . ( $i + 1 ) : substr( $label, 0, 40 );
 		$watts = (int) round( $a * $v );
 		$total += $watts;
-		$rows[] = sprintf( '- %s: %d V x %s A = %s W', $label, $v, rtrim( rtrim( number_format( $a, 1, '.', '' ), '0' ), '.' ), number_format( $watts ) );
+		$rows[] = sprintf( '%s: %d V x %s A = %s W', $label, $v, rtrim( rtrim( number_format( $a, 1, '.', '' ), '0' ), '.' ), number_format( $watts ) );
 	}
 
 	$out = 'Generator load worksheet from the website (rough guide, to be confirmed by a licensed electrician):';
 	if ( isset( $coverage[ $cov ] ) ) {
-		$out .= "\n- Coverage wanted: " . $coverage[ $cov ]['label'];
+		$out .= "\nCoverage wanted: " . $coverage[ $cov ]['label'];
 	}
 	if ( in_array( $main, array( 100, 125, 150, 200, 400 ), true ) ) {
-		$out .= "\n- Main breaker: " . $main . ' A';
+		$out .= "\nMain breaker: " . $main . ' A';
 	}
 	if ( $rows ) {
 		$out .= "\n" . implode( "\n", $rows );
-		$out .= "\n- Total listed: " . number_format( $total / 1000, 1 ) . ' kW running (before motor starting and altitude)';
+		$out .= "\nTotal listed: " . number_format( $total / 1000, 1 ) . ' kW running (before motor starting and altitude)';
 	} else {
-		$out .= "\n- No loads listed yet.";
+		$out .= "\nNo loads listed yet.";
 	}
 	return $out;
 }

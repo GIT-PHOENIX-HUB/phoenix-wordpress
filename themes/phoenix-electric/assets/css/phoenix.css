@@ -1046,6 +1046,9 @@ header.wp-block-template-part {
 	}
 
 	.pe-nav__more {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
 		align-self: center;
 		width: 28px;
 		height: 28px;
@@ -1744,7 +1747,9 @@ header.wp-block-template-part {
 
 /* Contact lines */
 .pe-contact-lines {
+	list-style: none;
 	margin: 0;
+	padding: 0;
 	display: grid;
 	gap: 12px;
 }
@@ -1766,7 +1771,7 @@ header.wp-block-template-part {
 	color: var(--phx-gold);
 }
 
-.pe-contact-lines dt {
+.pe-contact-lines__label {
 	font-size: 0.6875rem;
 	font-weight: 600;
 	letter-spacing: 0.1em;
@@ -1774,12 +1779,12 @@ header.wp-block-template-part {
 	color: var(--text-secondary);
 }
 
-.pe-contact-lines dt,
-.pe-contact-lines dd {
+.pe-contact-lines__label,
+.pe-contact-lines__value {
 	grid-column: 2;
 }
 
-.pe-contact-lines dd {
+.pe-contact-lines__value {
 	margin: 0;
 	font-weight: 500;
 	overflow-wrap: break-word;
@@ -2534,7 +2539,7 @@ header.wp-block-template-part {
 	margin: 0 0 var(--s-md);
 }
 
-.pe-footer__col ul {
+.pe-footer__col > ul {
 	list-style: none;
 	margin: 0;
 	padding: 0;

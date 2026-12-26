@@ -286,7 +286,7 @@ function pe_b_cta( $title = 'Ready when you are', $text = 'Send the details and 
 function pe_b_list_card( $title, $items, $class = '' ) {
 	$items = array_map( 'esc_html', $items );
 	return pe_b_group(
-		pe_b_heading( esc_html( $title ), 3, 'pe-card__title' ) . pe_b_list( $items, 'pe-checklist' ),
+		pe_b_heading( esc_html( $title ), 2, 'pe-card__title' ) . pe_b_list( $items, 'pe-checklist' ),
 		array( 'class' => trim( 'pe-card is-style-phoenix-glass ' . $class ) )
 	);
 }

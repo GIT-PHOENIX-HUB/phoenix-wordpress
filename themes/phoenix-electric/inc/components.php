@@ -358,7 +358,7 @@ function pe_sc_footer() {
 add_shortcode( 'phoenix_footer', 'pe_sc_footer' );
 
 /**
- * Phone, email, hours as a definition list. Shared by footer and contact page.
+ * Phone, email, hours as a labelled list. Shared by footer and contact page.
  *
  * @return string
  */
@@ -391,11 +391,11 @@ function pe_contact_lines() {
 	if ( ! $rows ) {
 		return '';
 	}
-	$out = '<dl class="pe-contact-lines">';
+	$out = '<ul class="pe-contact-lines">';
 	foreach ( $rows as $row ) {
-		$out .= '<div class="pe-contact-lines__row">' . pe_icon( $row[0], 18 ) . '<dt>' . esc_html( $row[1] ) . '</dt><dd>' . $row[2] . '</dd></div>';
+		$out .= '<li class="pe-contact-lines__row">' . pe_icon( $row[0], 18 ) . '<span class="pe-contact-lines__label">' . esc_html( $row[1] ) . '</span><span class="pe-contact-lines__value">' . $row[2] . '</span></li>';
 	}
-	return $out . '</dl>';
+	return $out . '</ul>';
 }
 
 /**
