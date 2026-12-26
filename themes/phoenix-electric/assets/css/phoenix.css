@@ -1004,6 +1004,29 @@ header.wp-block-template-part {
 	margin-top: var(--s-md);
 }
 
+/* Without JavaScript the menu cannot fold away: show it as a short, wrapping
+   row of links, let the header scroll with the page, and drop the toggles. */
+@media (max-width: 1179px) {
+	html:not(.js) header.wp-block-template-part {
+		position: static;
+	}
+
+	html:not(.js) .pe-nav-toggle,
+	html:not(.js) .pe-nav__more,
+	html:not(.js) .pe-nav__sub {
+		display: none;
+	}
+
+	html:not(.js) .pe-nav__list {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	html:not(.js) .pe-nav__link {
+		flex: none;
+	}
+}
+
 @media (min-width: 1180px) {
 	.pe-header__inner {
 		display: flex;
